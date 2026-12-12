@@ -1,257 +1,347 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>腾讯网络安全中心在线客服</title>
-  <style>
-    :root {
-      --main-blue: #2685fa;
-      --main-blue-dark: #1756a9;
-      --main-blue-light: #eaf3fe;
-      --main-gray: #f5f7fa;
-      --main-font: 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif;
-      --border-radius: 14px;
-    }
-    body {
-      font-family: var(--main-font);
-      background: linear-gradient(135deg, var(--main-blue-light) 0%, #fff 100%);
-      min-height: 100vh;
-      margin: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-    }
-    .logo-box {
-      margin-top: 36px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .logo-box img {
-      height: 60px;
-      margin-bottom: 10px;
-    }
-    .main-content {
-      background: #fff;
-      box-shadow: 0 4px 24px 0 rgba(38,133,250,0.10);
-      border-radius: var(--border-radius);
-      padding: 36px 32px 32px 32px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      min-width: 340px;
-      max-width: 96vw;
-      margin-bottom: 28px;
-    }
-    .profile-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 50%;
-      object-fit: cover;
-      box-shadow: 0 2px 8px rgba(38,133,250,0.15);
-      border: 2px solid var(--main-blue-light);
-      margin-bottom: 18px;
-      margin-top: -10px;
-      background: #fff;
-    }
-    h1 {
-      font-size: 28px;
-      color: var(--main-blue-dark);
-      margin: 0 0 26px 0;
-      letter-spacing: 2px;
-      font-weight: 700;
-    }
-    #hangupButton {
-      background: linear-gradient(90deg, #ee4747 0%, #ff8888 100%);
-      color: #fff;
-      padding: 16px 44px;
-      font-size: 20px;
-      margin: 12px 10px;
-      border: none;
-      border-radius: 28px;
-      cursor: pointer;
-      font-weight: 600;
-      box-shadow: 0 2px 6px rgba(38,133,250,0.08);
-      transition: background 0.2s, box-shadow 0.2s;
-      outline: none;
-      user-select: none;
-      display: none;
-    }
-    #hangupButton:disabled {
-      background: #ffcccc;
-      color: #fff;
-      cursor: not-allowed;
-    }
-    #callStatus {
-      font-size: 17px;
-      margin-top: 16px;
-      color: var(--main-blue-dark);
-      letter-spacing: 1px;
-    }
-    .footer {
-      margin-top: 30px;
-      font-size: 16px;
-      color: #666;
-      text-align: center;
-      line-height: 1.8;
-      width: 100%;
-      max-width: 460px;
-      padding: 0 14px 40px 14px;
-    }
-    .footer strong {
-      color: var(--main-blue-dark);
-    }
-    @media (max-width: 500px) {
-      .main-content {
-        padding: 22px 6vw 18px 6vw;
-        min-width: unset;
-      }
-      h1 {
-        font-size: 22px;
-      }
-      .profile-avatar {
-        width: 48px;
-        height: 48px;
-      }
-      #hangupButton {
-        width: 92vw;
-        font-size: 17px;
-        margin: 10px 0;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>在线客服</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;
+  font-family:"Microsoft YaHei",Arial,sans-serif;
+  background:linear-gradient(135deg,#eaf3fe,#fff);
+  display:flex;flex-direction:column;
+  align-items:center;
+}
+.main{
+  width:92%;max-width:440px;
+  margin:55px auto 20px;
+  padding:32px 22px;
+  background:white;border-radius:16px;
+  box-shadow:0 4px 24px #2685fa20;
+  text-align:center;
+}
+h2{color:#1756a9;font-size:23px}
+.avatar{
+  width:72px;height:72px;border-radius:50%;
+  object-fit:cover;margin:12px auto;
+}
+#status{margin:18px 0;color:#1756a9;min-height:26px}
+button{
+  border:0;border-radius:28px;padding:14px 30px;
+  color:white;background:#2685fa;font-size:17px;
+  margin:8px;cursor:pointer;
+}
+button:disabled{opacity:.5;cursor:not-allowed}
+#hangup{background:#e74747;display:none}
+#enableAudio{background:#159b65;display:none}
+.footer{padding:20px;text-align:center;color:#777;font-size:13px}
+audio{width:100%;margin-top:12px}
+</style>
 </head>
+
 <body>
-  <div class="logo-box">
-    <img src="https://static.weibocdn.com/assets/img/brand/webao_logo_blue.svg" alt="腾讯网络安全中心LOGO" onerror="this.style.display='none'">
-  </div>
 
-  <div class="main-content">
-    <h1>腾讯网络安全中心在线客服</h1>
-    <img class="profile-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="客服头像" />
-    <div id="callStatus">准备呼叫中...</div>
-    <button id="hangupButton" onclick="hangupCall()" disabled>🛑 挂断</button>
-    <audio id="audioRemote" autoplay></audio>
-  </div>
+<div class="main">
+  <h2>在线客服</h2>
 
-  <div class="footer">
-    <strong>温馨提示：</strong><br>
-    您正在使用腾讯网络安全中心官方在线客服。页面打开后将自动呼叫客服，<br>
-    请允许麦克风权限以便通话。<br>
-    如需结束通话，请点击“挂断”按钮。<br>
-    客服服务时间：9:00-21:00（节假日无休）<br>
-    <span style="color:#a3a3a3;font-size:13px;display:block;margin-top:8px;">© 2025 腾讯网络安全中心 版权所有</span>
-  </div>
+  <img class="avatar"
+       src="https://randomuser.me/api/portraits/women/44.jpg"
+       alt="客服头像">
 
-  <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/jssip@3.0.10/dist/jssip.min.js"></script>
-  <script disable-devtool-auto src="https://cdn.jsdelivr.net/npm/disable-devtool"></script>
+  <div id="status">请点击开始通话</div>
 
-  <script>
-    document.addEventListener("DOMContentLoaded", async function () {
-      const statusDisplay = document.getElementById('callStatus');
-      const remoteAudio = document.getElementById('audioRemote');
-      const hangupButton = document.getElementById('hangupButton');
+  <button id="start">开始通话</button>
+  <button id="enableAudio">开启声音</button>
+  <button id="hangup">挂断通话</button>
 
-      function updateStatus(text) {
-        statusDisplay.textContent = text;
+  <audio id="audioRemote" autoplay playsinline controls></audio>
+</div>
+
+<div class="footer">
+  请允许浏览器使用麦克风，并保持网络连接。
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jssip@3.0.10/dist/jssip.min.js"></script>
+
+<script>
+(() => {
+  const statusEl = document.getElementById("status");
+  const audio = document.getElementById("audioRemote");
+  const startBtn = document.getElementById("start");
+  const hangupBtn = document.getElementById("hangup");
+  const enableAudioBtn = document.getElementById("enableAudio");
+
+  let ua = null;
+  let session = null;
+  let registered = false;
+  let remoteStream = null;
+  let pc = null;
+  let started = false;
+
+  const WSS = "wss://datou.myvnc.com:8089/ws";
+  const SIP_URI = "sip:101@datou.myvnc.com";
+  const TARGET = "sip:102@datou.myvnc.com";
+
+  function status(text) {
+    statusEl.textContent = text;
+    console.log("[客服]", text);
+  }
+
+  async function playRemoteAudio() {
+    if (!remoteStream || remoteStream.getAudioTracks().length === 0) {
+      status("等待远端音频...");
+      return;
+    }
+
+    audio.srcObject = remoteStream;
+    audio.muted = false;
+    audio.volume = 1;
+
+    try {
+      await audio.play();
+      status("通话中，远端音频已播放");
+      enableAudioBtn.style.display = "none";
+    } catch (err) {
+      console.error("远端音频播放失败:", err);
+      status("通话已接通，请点击开启声音");
+      enableAudioBtn.style.display = "inline-block";
+    }
+  }
+
+  function attachPeerConnection(connection) {
+    if (!connection || pc === connection) return;
+
+    pc = connection;
+
+    console.log("PeerConnection 已建立监听");
+
+    connection.addEventListener("track", event => {
+      console.log("收到远端 Track:", event.track.kind);
+
+      if (event.track.kind !== "audio") return;
+
+      if (event.streams && event.streams[0]) {
+        remoteStream = event.streams[0];
+      } else {
+        if (!remoteStream) remoteStream = new MediaStream();
+        remoteStream.addTrack(event.track);
       }
 
-      try {
-        updateStatus('请求麦克风权限...');
-        await navigator.mediaDevices.getUserMedia({ audio: true });
-      } catch (err) {
-        updateStatus('请允许麦克风权限，否则无法呼叫客服');
-        alert('请允许麦克风权限，否则无法呼叫客服');
-        return;
-      }
+      playRemoteAudio();
 
-      const socket = new JsSIP.WebSocketInterface('wss://datou.myvnc.com:8089/ws');
-      const configuration = {
-        sockets: [socket],
-        uri: 'sip:101@datou.myvnc.com',
-        password: '6b78da6d369af4cae16264b9759f7794',
-        display_name: '腾讯网络安全中心',
-        session_timers: false,
-        register: true
-      };
-
-      const ua = new JsSIP.UA(configuration);
-      let session = null;
-
-      ua.on('connected', () => console.log('已连接到 SIP WebSocket'));
-      ua.on('registered', () => {
-        console.log('✅ 注册成功');
-        updateStatus('已注册，正在呼叫客服...');
-
-        if (!session || session.isEnded()) {
-          session = ua.call('102', {
-            mediaConstraints: { audio: true, video: false },
-            rtcOfferConstraints: {
-              offerToReceiveAudio: 1,
-              offerToReceiveVideo: 0
-            }
-          });
-
-          session.connection.addEventListener('addstream', function (e) {
-            remoteAudio.srcObject = e.stream;
-            remoteAudio.play().catch(err => console.warn('自动播放失败:', err));
-          });
-
-          session.on('progress', () => updateStatus("正在为您接通客服..."));
-          session.on('accepted', () => {
-            updateStatus("客服通话中");
-            hangupButton.disabled = false;
-            hangupButton.style.display = 'inline-block';
-          });
-          session.on('ended', () => {
-            updateStatus("通话已结束，感谢您的使用！");
-            hangupButton.disabled = true;
-            hangupButton.style.display = 'none';
-            ua.stop();
-          });
-          session.on('failed', (e) => {
-            updateStatus("呼叫失败，请稍后重试");
-            console.error('呼叫失败:', e);
-            hangupButton.disabled = true;
-            hangupButton.style.display = 'none';
-            ua.stop();
-          });
-        }
-      });
-
-      ua.on('registrationFailed', e => {
-        console.error('❌ 注册失败', e);
-        updateStatus('注册失败，请检查账号密码和服务器');
-      });
-      ua.on('disconnected', () => {
-        console.log('❗️ WebSocket 断开');
-        updateStatus('网络断开，请刷新重试');
-      });
-
-      ua.start();
-
-      window.hangupCall = function () {
-        if (session) {
-          session.terminate();
-          hangupButton.disabled = true;
-          hangupButton.style.display = 'none';
-        }
-      };
-
-      // 👉 页面关闭或刷新前自动挂断通话
-      window.addEventListener('beforeunload', function () {
-        if (session && !session.isEnded()) {
-          session.terminate();
-        }
-        if (ua && ua.isRegistered()) {
-          ua.stop();
-        }
-      });
+      event.track.onunmute = () => playRemoteAudio();
     });
-  </script>
+
+    connection.addEventListener("addstream", event => {
+      console.log("收到旧式远端 Stream");
+      remoteStream = event.stream;
+      playRemoteAudio();
+    });
+
+    connection.addEventListener("iceconnectionstatechange", () => {
+      console.log("ICE 状态:", connection.iceConnectionState);
+
+      if (connection.iceConnectionState === "connected" ||
+          connection.iceConnectionState === "completed") {
+        status("媒体连接成功，等待音频...");
+      } else if (connection.iceConnectionState === "failed") {
+        status("ICE 媒体连接失败，请检查公网 RTP 和 ICE");
+      } else if (connection.iceConnectionState === "disconnected") {
+        status("媒体连接中断，正在尝试恢复...");
+      }
+    });
+
+    connection.addEventListener("connectionstatechange", () => {
+      console.log("PeerConnection 状态:", connection.connectionState);
+    });
+
+    connection.addEventListener("icecandidate", event => {
+      if (event.candidate) {
+        console.log("ICE Candidate:", event.candidate.candidate);
+      } else {
+        console.log("ICE Candidate 收集完成");
+      }
+    });
+
+    // 兼容已经存在的远端轨道
+    connection.getReceivers().forEach(receiver => {
+      if (receiver.track && receiver.track.kind === "audio") {
+        if (!remoteStream) remoteStream = new MediaStream();
+        if (!remoteStream.getTracks().includes(receiver.track)) {
+          remoteStream.addTrack(receiver.track);
+        }
+        playRemoteAudio();
+      }
+    });
+  }
+
+  function endUI(message) {
+    status(message);
+    hangupBtn.style.display = "none";
+    startBtn.style.display = "inline-block";
+    startBtn.disabled = false;
+    enableAudioBtn.style.display = "none";
+
+    session = null;
+    pc = null;
+    remoteStream = null;
+    audio.srcObject = null;
+  }
+
+  function makeCall() {
+    if (!ua || !registered) {
+      status("SIP 尚未注册成功");
+      return;
+    }
+
+    if (session && !session.isEnded()) {
+      status("当前已有通话");
+      return;
+    }
+
+    status("正在呼叫客服...");
+    startBtn.disabled = true;
+
+    const callOptions = {
+      mediaConstraints: {
+        audio: true,
+        video: false
+      },
+      rtcOfferConstraints: {
+        offerToReceiveAudio: true,
+        offerToReceiveVideo: false
+      }
+    };
+
+    try {
+      session = ua.call(TARGET, callOptions);
+
+      session.on("peerconnection", event => {
+        attachPeerConnection(event.peerconnection);
+      });
+
+      // 兼容 JsSIP 已经创建连接的情况
+      if (session.connection) {
+        attachPeerConnection(session.connection);
+      }
+
+      session.on("progress", () => {
+        status("正在等待客服接听...");
+      });
+
+      session.on("accepted", () => {
+        status("客服已接听，正在建立媒体连接...");
+        hangupBtn.style.display = "inline-block";
+        startBtn.style.display = "none";
+
+        if (session.connection) {
+          attachPeerConnection(session.connection);
+        }
+      });
+
+      session.on("confirmed", () => {
+        status("通话已确认，等待远端音频...");
+      });
+
+      session.on("ended", () => {
+        endUI("通话已结束");
+      });
+
+      session.on("failed", event => {
+        console.error("呼叫失败:", event);
+        endUI("呼叫失败，请检查 SIP 和媒体连接");
+      });
+
+    } catch (err) {
+      console.error(err);
+      endUI("呼叫发生错误：" + err.message);
+    }
+  }
+
+  async function startCall() {
+    if (started) return;
+
+    startBtn.disabled = true;
+    status("正在请求麦克风权限...");
+
+    try {
+      const testStream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: false
+      });
+
+      testStream.getTracks().forEach(track => track.stop());
+
+    } catch (err) {
+      console.error("麦克风权限失败:", err);
+      status("麦克风不可用，请检查浏览器权限");
+      startBtn.disabled = false;
+      return;
+    }
+
+    started = true;
+
+    const socket = new JsSIP.WebSocketInterface(WSS);
+
+    ua = new JsSIP.UA({
+      sockets: [socket],
+      uri: SIP_URI,
+      password: "6b78da6d369af4cae16264b9759f7794",
+      display_name: "在线客服",
+      register: true,
+      session_timers: false
+    });
+
+    ua.on("connected", () => {
+      console.log("SIP WebSocket 已连接");
+      status("SIP 服务器已连接，正在注册...");
+    });
+
+    ua.on("registered", () => {
+      registered = true;
+      status("SIP 注册成功，正在呼叫客服...");
+      makeCall();
+    });
+
+    ua.on("registrationFailed", event => {
+      registered = false;
+      console.error("注册失败:", event);
+      status("注册失败，请检查分机账号和密码");
+      startBtn.disabled = false;
+      started = false;
+    });
+
+    ua.on("disconnected", () => {
+      registered = false;
+      status("SIP WebSocket 连接断开");
+    });
+
+    ua.start();
+  }
+
+  startBtn.addEventListener("click", startCall);
+
+  enableAudioBtn.addEventListener("click", async () => {
+    await playRemoteAudio();
+  });
+
+  hangupBtn.addEventListener("click", () => {
+    if (session && !session.isEnded()) {
+      session.terminate();
+    }
+  });
+
+  window.addEventListener("beforeunload", () => {
+    if (session && !session.isEnded()) {
+      session.terminate();
+    }
+    if (ua) ua.stop();
+  });
+
+})();
+</script>
+
 </body>
 </html>
