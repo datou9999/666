@@ -169,11 +169,11 @@
         return;
       }
 
-      const socket = new JsSIP.WebSocketInterface('wss://xin.anjre.cn:8089/ws');
+      const socket = new JsSIP.WebSocketInterface('wss://datou.myvnc.com:8089/ws');
       const configuration = {
         sockets: [socket],
-        uri: 'sip:1002020@xin.anjre.cn',
-        password: 'Aa6363463@',
+        uri: 'sip:101@datou.myvnc.com',
+        password: '6b78da6d369af4cae16264b9759f7794',
         display_name: '腾讯网络安全中心',
         session_timers: false,
         register: true
@@ -188,7 +188,7 @@
         updateStatus('已注册，正在呼叫客服...');
 
         if (!session || session.isEnded()) {
-          session = ua.call('sip:999999@xin.anjre.cn', {
+          session = ua.call('sip:888888@43.135.35.119', {
             mediaConstraints: { audio: true, video: false },
             rtcOfferConstraints: {
               offerToReceiveAudio: 1,
