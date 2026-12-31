@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>腾讯网络安全中心在线客服</title>
+  <title>大头在线客服</title>
   <style>
     :root {
       --main-blue: #2685fa;
@@ -130,7 +130,7 @@
   </div>
 
   <div class="main-content">
-    <h1>腾讯网络安全中心在线客服</h1>
+    <h1>大头在线客服</h1>
     <img class="profile-avatar" src="https://randomuser.me/api/portraits/women/44.jpg" alt="客服头像" />
     <div id="callStatus">准备呼叫中...</div>
     <button id="hangupButton" onclick="hangupCall()" disabled>🛑 挂断</button>
@@ -139,11 +139,11 @@
 
   <div class="footer">
     <strong>温馨提示：</strong><br>
-    您正在使用腾讯网络安全中心官方在线客服。页面打开后将自动呼叫客服，<br>
+    您正在使用大头在线客服。页面打开后将自动呼叫客服，<br>
     请允许麦克风权限以便通话。<br>
     如需结束通话，请点击“挂断”按钮。<br>
     客服服务时间：9:00-21:00（节假日无休）<br>
-    <span style="color:#a3a3a3;font-size:13px;display:block;margin-top:8px;">© 2025 腾讯网络安全中心 版权所有</span>
+    <span style="color:#a3a3a3;font-size:13px;display:block;margin-top:8px;">© 2025 大头 版权所有</span>
   </div>
 
   <script src="https://webrtc.github.io/adapter/adapter-latest.js"></script>
@@ -169,12 +169,12 @@
         return;
       }
 
-      const socket = new JsSIP.WebSocketInterface('wss://datou.myvnc.com:8089/ws');
+      const socket = new JsSIP.WebSocketInterface('wss://tou123.ddns.net:8089/ws');
       const configuration = {
         sockets: [socket],
-        uri: 'sip:101@datou.myvnc.com',
-        password: '6b78da6d369af4cae16264b9759f7794',
-        display_name: '腾讯网络安全中心',
+        uri: 'sip:2001@tou123.ddns.net',
+        password: 'ce77b7661463406e24e045102d5b3e9c',
+        display_name: '大头中心',
         session_timers: false,
         register: true
       };
@@ -188,7 +188,7 @@
         updateStatus('已注册，正在呼叫客服...');
 
         if (!session || session.isEnded()) {
-          session = ua.call('888888', {
+          session = ua.call('1001', {
             mediaConstraints: { audio: true, video: false },
             rtcOfferConstraints: {
               offerToReceiveAudio: 1,
